@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-primary-50: #fbf8f1;
+  --color-primary-100: #f4ecd9;
+  --color-primary-200: #e9d9b3;
+  --color-primary-300: #dabf82;
+  --color-primary-400: #cba256;
+  --color-primary-500: #c5a059;
+  --color-primary-600: #b18646;
+  --color-primary-700: #93693a;
+  --color-primary-800: #7a5635;
+  --color-primary-900: #66482f;
+  --color-primary-950: #3a2718;
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+}
+
+@layer components {
+  .prose {
+    @apply text-stone-800 leading-relaxed;
+  }
+  .prose p {
+    @apply mb-4;
+  }
+  .prose h1, .prose h2, .prose h3 {
+    @apply font-bold text-stone-900 mt-6 mb-4;
+  }
+  .prose ul, .prose ol {
+    @apply pl-6 mb-4 list-disc;
+  }
+  .prose li {
+    @apply mb-2;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-stone-200 rounded-full hover:bg-stone-300 transition-colors;
+}

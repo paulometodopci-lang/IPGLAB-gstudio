@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Complete registration data of the cultural agent.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "cpf": { "type": "string" },
+        "rg": { "type": "string" },
+        "birthDate": { "type": "string", "format": "date" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "address": {
+          "type": "object",
+          "properties": {
+            "street": { "type": "string" },
+            "number": { "type": "string" },
+            "complement": { "type": "string" },
+            "neighborhood": { "type": "string" },
+            "city": { "type": "string" },
+            "state": { "type": "string" },
+            "zipCode": { "type": "string" }
+          }
+        },
+        "bankInfo": {
+          "type": "object",
+          "properties": {
+            "bank": { "type": "string" },
+            "agency": { "type": "string" },
+            "account": { "type": "string" },
+            "accountType": { "type": "string" }
+          }
+        },
+        "socioIdentity": {
+          "type": "object",
+          "properties": {
+            "gender": { "type": "string" },
+            "race": { "type": "string" },
+            "lgbtqia": { "type": "boolean" },
+            "pcd": { "type": "boolean" },
+            "traditionalCommunity": { "type": "string" }
+          }
+        },
+        "bio": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["fullName", "email"]
+    },
+    "Edital": {
+      "title": "Edital",
+      "description": "Catalog of available cultural funding opportunities.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "instrumentType": { "type": "string", "enum": ["premiacao", "fomento", "apoio"] },
+        "state": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "maxBudget": { "type": "number" },
+        "active": { "type": "boolean" },
+        "briefing": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "stepsConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stepNumber": { "type": "integer" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "systemPrompt": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Projects created by users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "editalId": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "in_progress", "completed", "submitted", "approved"] },
+        "conformityScore": { "type": "number" },
+        "ideaDescription": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ProjectSection": {
+      "title": "Project Section",
+      "description": "Content for each step of a project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "stepNumber": { "type": "integer" },
+        "stepName": { "type": "string" },
+        "content": { "type": "string" },
+        "aiDraft": { "type": "string" },
+        "isCompleted": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles."
+    },
+    "/editais/{editalId}": {
+      "schema": "Edital",
+      "description": "Available editais."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "User projects."
+    },
+    "/projects/{projectId}/sections/{sectionId}": {
+      "schema": "ProjectSection",
+      "description": "Sections of a project."
+    }
+  }
+}
